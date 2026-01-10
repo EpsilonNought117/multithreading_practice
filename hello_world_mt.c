@@ -13,9 +13,8 @@
         int __err = (call);                                 \
         if (__err != 0)                                     \
         {                                                   \
-            errno = __err;                                  \
             fprintf(stderr, "PTHREAD ERROR at %s:%d: %s\n", \
-                    __FILE__, __LINE__, strerror(errno));   \
+                    __FILE__, __LINE__, strerror(__err));   \
             exit(EXIT_FAILURE);                             \
         }                                                   \
     } while (0)
